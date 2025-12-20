@@ -1,0 +1,38 @@
+@import "tailwindcss";
+/* CRITICAL FIX: Force the browser to use full height */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;/* Prevents double scrollbars */
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+/* Add this to your CSS file */
+mark.custom-highlight {
+  /* 1. Neon Highlighter Yellow (Semi-transparent) */
+  background-color: rgba(255, 230, 0, 0.6);
+  
+  /* 2. Strong Red Underline */
+  border-bottom: 3px solid #ef4444;
+  
+  /* 3. Glow Effect */
+  box-shadow: 0 0 8px rgba(255, 230, 0, 0.8);
+  
+  /* 4. Text Color & Visibility */
+  color: inherit; /* Keep original text color */
+  border-radius: 3px;
+  cursor: help;
+  
+  /* 5. Animation (Optional Pulse) */
+  animation: highlightPulse 2s infinite;
+}
+
+@keyframes highlightPulse {
+  0% { box-shadow: 0 0 8px rgba(255, 230, 0, 0.6); }
+  50% { box-shadow: 0 0 12px rgba(255, 230, 0, 1); }
+  100% { box-shadow: 0 0 8px rgba(255, 230, 0, 0.6); }
+}
