@@ -36,3 +36,84 @@ mark.custom-highlight {
   50% { box-shadow: 0 0 12px rgba(255, 230, 0, 1); }
   100% { box-shadow: 0 0 8px rgba(255, 230, 0, 0.6); }
 }
+/* ===== React Flow Dark Theme ===== */
+
+/* ================================
+   CaseFlow – Enterprise Theme
+================================ */
+
+/* Canvas */
+/* =========================================
+   CaseFlow – Professional Light Theme
+========================================= */
+
+/* Canvas */
+.caseflow-light .react-flow__pane {
+  background-color: #f8fafc; /* soft off-white */
+}
+
+/* Nodes – clean document-style */
+.caseflow-light .react-flow__node {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #111827;
+  box-shadow:
+    0 1px 1px rgba(0,0,0,0.04),
+    0 4px 12px rgba(0,0,0,0.06);
+  transition: all 0.15s ease;
+}
+
+/* Hover */
+.caseflow-light .react-flow__node:hover {
+  border-color: #c7d2fe;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.06),
+    0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Selected */
+.caseflow-light .react-flow__node.selected {
+  border-color: #3b82f6;
+  box-shadow:
+    0 0 0 2px rgba(59,130,246,0.15),
+    0 10px 24px rgba(0,0,0,0.1);
+}
+
+/* Edges – quiet and precise */
+.caseflow-light .react-flow__edge-path {
+  stroke: #cbd5e1;
+  stroke-width: 1.5;
+}
+
+/* Controls */
+.caseflow-controls-light {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.caseflow-light .react-flow__controls button {
+  background: transparent;
+  border-bottom: 1px solid #e5e7eb;
+  color: #374151;
+}
+
+.caseflow-light .react-flow__controls button:hover {
+  background: #f1f5f9;
+}
+
+/* MiniMap */
+.caseflow-minimap-light {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+/* Hide branding */
+.caseflow-light .react-flow__attribution {
+  display: none;
+}

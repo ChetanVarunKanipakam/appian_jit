@@ -197,48 +197,89 @@ function App() {
     );
   }
 
-
   return (
-    <div className="flex w-screen h-screen bg-gray-50 overflow-hidden relative">
-      <button 
-        onClick={goHome}
-        className="absolute top-4 left-4 z-50 bg-white p-2 rounded-full shadow border border-gray-200 text-gray-500 hover:text-blue-600 hover:border-blue-300 transition"
-        title="Back to Dashboard"
-      >
-        <Home size={20} />
-      </button>
+    <div className="w-screen h-screen flex flex-col bg-slate-100 overflow-hidden">
 
-      <div className="w-87.5 shrink-0 h-full pt-12">
-        <CaseForm 
-          formData={formData} 
-          setFormData={handleFormChange} 
-          onAnalyze={() => runAnalysis()} // Button click uses state
-        />
+      {/* ───────────────── Top App Bar ───────────────── */}
+      <div className="h-12 flex items-center justify-between px-4 border-b border-slate-200 bg-white shrink-0">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={goHome}
+            className="
+              p-2 rounded
+              text-slate-500 hover:text-blue-600
+              hover:bg-slate-100 transition
+            "
+            title="Back to Dashboard"
+          >
+            <Home size={18} />
+          </button>
+          <span className="text-sm font-semibold text-slate-800">
+            CaseMind Workspace
+          </span>
+        </div>
+
+        <span className="text-xs text-slate-400">
+          Compliance Intelligence System
+        </span>
       </div>
-      <div className="flex-1 h-full relative border-l border-gray-200">
-        <CaseFlow 
-          nodes={nodes} 
-          onNodesChange={onNodesChange}
-          onNodeClick={handleNodeClick} 
+
+      {/* ───────────────── Main Workspace ───────────────── */}
+      <div className="flex flex-1 overflow-hidden">
+
+        {/* Left: Case Form */}
+        <aside
+          className="
+            w-90 shrink-0
+            bg-white
+            border-r border-slate-200
+            overflow-hidden
+          "
+        >
+          <CaseForm
+            formData={formData}
+            setFormData={handleFormChange}
+            onAnalyze={() => runAnalysis()}
+          />
+        </aside>
+
+        {/* Center: Flow Canvas */}
+        <main
+          className="
+            flex-1 relative
+            bg-slate-50
+            border-r border-slate-200
+          "
+        >
+          <CaseFlow
+            nodes={nodes}
+            onNodesChange={onNodesChange}
+            onNodeClick={handleNodeClick}
+          />
+        </main>
+
+        {/* Right: Intelligence Panel */}
+        <IntelligencePanel
+          isOpen={isPanelOpen}
+          onClose={() => setIsPanelOpen(false)}
+          data={aiData}
+          loading={loading}
+          onCitationClick={(c) => setSelectedCitation(c)}
         />
+
+        {/* PDF Viewer Overlay */}
+        {selectedCitation && (
+          <PdfViewer
+            url={selectedCitation.url}
+            initialPage={selectedCitation.page}
+            highlightText={selectedCitation.text}
+            onClose={() => setSelectedCitation(null)}
+          />
+        )}
       </div>
-      <IntelligencePanel 
-        isOpen={isPanelOpen}
-        onClose={() => setIsPanelOpen(false)}
-        data={aiData} 
-        loading={loading} 
-        onCitationClick={(c) => setSelectedCitation(c)} 
-      />
-      {selectedCitation && (
-        <PdfViewer 
-          url={selectedCitation.url} 
-          initialPage={selectedCitation.page} 
-          highlightText={selectedCitation.text}
-          onClose={() => setSelectedCitation(null)} 
-        />
-      )}
     </div>
   );
+
 }
 
 export default App;

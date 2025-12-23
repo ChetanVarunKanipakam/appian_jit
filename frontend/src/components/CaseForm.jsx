@@ -2,102 +2,140 @@ import React from 'react';
 import { FileText, MapPin, Calendar, Activity } from 'lucide-react';
 
 export default function CaseForm({ formData, setFormData, onAnalyze }) {
-  
-  // Handle Input Changes
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    const newData = { ...formData, [name]: value };
-    setFormData(newData);
-    
-    // "Just-in-Time" Trigger:
-    // We could trigger AI immediately here, or wait for the button.
-    // For a hackathon, a "Check Compliance" button is safer/clearer.
+    setFormData({ ...formData, [name]: value });
   };
 
   return (
-    <div className="bg-white p-6 shadow-md border-r border-gray-200 h-full flex flex-col z-10 relative">
-      <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
-        <FileText className="mr-2 text-blue-600" /> Case Details
-      </h2>
+    <div className="h-full flex flex-col bg-white border-r border-gray-200">
 
-      <div className="space-y-5 flex-1 overflow-y-auto">
-        
-        {/* State Selection */}
+      {/* Header */}
+      <div className="px-6 py-5 border-b border-gray-200">
+        <h2 className="text-lg font-semibold text-gray-900 flex items-center">
+          <FileText size={18} className="mr-2 text-blue-600" />
+          Case Details
+        </h2>
+        <p className="text-sm text-gray-500 mt-1">
+          Provide incident information for compliance analysis
+        </p>
+      </div>
+
+      {/* Form Body */}
+      <div className="flex-1 px-6 py-6 space-y-6 overflow-y-auto">
+
+        {/* Jurisdiction */}
         <div>
-          <label className="text-sm font-semibold text-gray-700 mb-1 flex items-center">
-            <MapPin size={14} className="mr-1" /> Jurisdiction (State)
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Jurisdiction (State)
           </label>
-          <select 
-            name="state" 
-            value={formData.state}
-            onChange={handleChange}
-            className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-          >
-            <option value="FL">Florida (FL)</option>
-            <option value="NY">New York (NY)</option>
-            <option value="CA">California (CA)</option>
-            <option value="TX">Texas (TX)</option>
-            <option value="National">National (Federal)</option>
-          </select>
+          <div className="relative">
+            <MapPin size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <select
+              name="state"
+              value={formData.state}
+              onChange={handleChange}
+              className="
+                w-full pl-9 pr-3 py-2.5 text-sm
+                border border-gray-300 rounded-md
+                bg-white
+                focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                transition
+              "
+            >
+              <option value="FL">Florida (FL)</option>
+              <option value="NY">New York (NY)</option>
+              <option value="CA">California (CA)</option>
+              <option value="TX">Texas (TX)</option>
+              <option value="National">National (Federal)</option>
+            </select>
+          </div>
         </div>
 
-        {/* Incident Date (Time Machine) */}
+        {/* Incident Year */}
         <div>
-          <label className="text-sm font-semibold text-gray-700 mb-1 flex items-center">
-            <Calendar size={14} className="mr-1" /> Incident Year
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Incident Year
           </label>
-          <input 
-            type="number" 
-            name="incident_year" 
-            value={formData.incident_year}
-            onChange={handleChange}
-            className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
-          />
+          <div className="relative">
+            <Calendar size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input
+              type="number"
+              name="incident_year"
+              value={formData.incident_year}
+              onChange={handleChange}
+              className="
+                w-full pl-9 pr-3 py-2.5 text-sm
+                border border-gray-300 rounded-md
+                focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+              "
+            />
+          </div>
         </div>
 
         {/* Claim Type */}
         <div>
-          <label className="text-sm font-semibold text-gray-700 mb-1 flex items-center">
-            <Activity size={14} className="mr-1" /> Claim Type
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Claim Type
           </label>
-          <select 
-            name="claim_type" 
-            value={formData.claim_type}
-            onChange={handleChange}
-            className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
-          >
-            <option value="Flood">Flood / Water Damage</option>
-            <option value="Medical">Medical / Disability</option>
-            <option value="Vehicle">Vehicle Collision</option>
-          </select>
+          <div className="relative">
+            <Activity size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <select
+              name="claim_type"
+              value={formData.claim_type}
+              onChange={handleChange}
+              className="
+                w-full pl-9 pr-3 py-2.5 text-sm
+                border border-gray-300 rounded-md
+                bg-white
+                focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+              "
+            >
+              <option value="Flood">Flood / Water Damage</option>
+              <option value="Medical">Medical / Disability</option>
+              <option value="Vehicle">Vehicle Collision</option>
+            </select>
+          </div>
         </div>
 
-        {/* Description (The Rich Context) */}
+        {/* Description */}
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-gray-700 mb-1">
             Incident Description / Notes
           </label>
-          <textarea 
-            name="description" 
+          <textarea
+            name="description"
             value={formData.description}
             onChange={handleChange}
             rows={6}
-            className="w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none text-sm leading-relaxed"
-            placeholder="Describe the incident details here..."
+            placeholder="Describe the incident details, parties involved, and any relevant context..."
+            className="
+              w-full p-3 text-sm leading-relaxed
+              border border-gray-300 rounded-md
+              focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+              resize-none
+            "
           />
         </div>
       </div>
 
-      {/* The "Proactive" Trigger */}
-      <div className="mt-6 pt-4 border-t border-gray-100">
-        <button 
+      {/* Footer Action */}
+      <div className="px-6 py-5 border-t border-gray-200 bg-gray-50">
+        <button
           onClick={onAnalyze}
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded shadow-lg transform active:scale-95 transition flex items-center justify-center"
+          className="
+            w-full py-3 rounded-md
+            bg-blue-600 text-white text-sm font-semibold
+            hover:bg-blue-700
+            active:scale-[0.98]
+            transition
+          "
         >
-          <span>Run Compliance Check</span>
+          Run Compliance Check
         </button>
-        <p className="text-xs text-center text-gray-400 mt-2">
-          "Just-in-Time" analysis enabled
+        <p className="text-xs text-gray-400 text-center mt-2">
+          Analysis runs using jurisdiction-specific policy rules
         </p>
       </div>
     </div>
